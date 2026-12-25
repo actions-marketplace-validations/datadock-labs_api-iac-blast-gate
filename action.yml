@@ -1,0 +1,67 @@
+name: "API Contract Diff & IaC Blast-Radius Gate"
+description: "OpenAPI/Protobuf breaking-change diff, OWASP API Top 10 & IaC blast-radius gate. Zero deps, zero egress, SARIF 2.1.0."
+author: "DataDock Labs"
+
+branding:
+  icon: alert-triangle
+  color: orange
+
+inputs:
+  path:
+    description: "Directory to scan relative to workspace root (or absolute path)."
+    required: false
+    default: "."
+  base-ref:
+    description: "Base git ref or commit SHA for PR diff mode. Leave empty to auto-detect on pull_request events or run static scan."
+    required: false
+    default: ""
+  head-ref:
+    description: "Head git ref or commit SHA for PR diff mode. Defaults to HEAD when base-ref is set."
+    required: false
+    default: ""
+  fail-on:
+    description: "Failure threshold: 'error', 'warning', or 'none'."
+    required: false
+    default: "error"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')."
+    required: false
+    default: "false"
+  config:
+    description: "Optional path to a .datadock-policy.json configuration file."
+    required: false
+    default: ""
+  disable-rules:
+    description: "Comma-separated list of rule IDs to disable."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (e.g. 'results.sarif')."
+    required: false
+    default: ""
+  csv-file:
+    description: "Optional output path for RFC 4180 CSV findings report."
+    required: false
+    default: ""
+  write-summary:
+    description: "Write a Markdown summary to GITHUB_STEP_SUMMARY ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate result status: 'pass' or 'fail'."
+  api-breaking:
+    description: "Total count of API contract breaking-change findings."
+  iac-findings:
+    description: "Total count of IaC blast-radius findings."
+  errors:
+    description: "Total count of error-level findings."
+  warnings:
+    description: "Total count of warning-level findings."
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file, if written."
+
+runs:
+  using: "node24"
+  main: "bin/action-entry.mjs"

@@ -1,0 +1,50 @@
+{
+  "name": "@datadock-labs/api-iac-blast-gate",
+  "version": "1.0.0",
+  "description": "Deterministic API contract diff (OpenAPI/Swagger/Protobuf), OWASP API Top 10, and IaC blast-radius policy gate (Terraform/Kubernetes/Docker). Zero dependencies, zero API keys, zero egress.",
+  "type": "module",
+  "license": "MIT",
+  "author": "DataDock Labs",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "api-iac-gate": "./bin/api-iac-gate.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "openapi",
+    "swagger",
+    "protobuf",
+    "api-contract",
+    "breaking-change",
+    "owasp-api-top-10",
+    "iac",
+    "terraform",
+    "kubernetes",
+    "dockerfile",
+    "blast-radius",
+    "sarif",
+    "github-action",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/datadock-labs/api-iac-blast-gate.git"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
