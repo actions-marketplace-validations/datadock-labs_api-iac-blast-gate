@@ -123,3 +123,8 @@ Exit codes: `0` pass · `1` policy violation exceeded threshold · `2` usage/con
 ## License
 
 MIT © 2026 DataDock Labs
+
+## Companion IDE Tools (DataDock Labs)
+
+- **JetBrains IDEs (Free, Offline):** [API Contract & OWASP Guard on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37728-api-contract--owasp-guard)
+- **VS Code & `stdio` MCP (Free, Offline):** [AI-Agent Safety Rail & Policy Workbench on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=datadock-labs.ai-agent-safety-rail)
